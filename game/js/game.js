@@ -27,26 +27,10 @@
   cv.addEventListener('mousedown', () => { mouse.down = true; sync(); });
   window.addEventListener('mouseup', () => { mouse.down = false; sync(); });
   function title() {
-    RENDER.draw({ s: null }, 0);
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = 'rgba(6,10,6,0.8)'; ctx.fillRect(0, 0, 480, 640);
-    FX.panel(ctx, 50, 100, 380, 400, { radius: 20, fill: 'rgba(10,20,10,0.92)', border: 'rgba(102,187,106,0.5)' });
-    FX.text(ctx, 'DINO CANYON', 240, 168, 34, '#66bb6a', { bold: true, stroke: true });
-    FX.text(ctx, 'GUNNER', 240, 206, 26, '#a5d6a7', { bold: true, stroke: true });
-    FX.text(ctx, '— five waves of dinosaurs —', 240, 238, 12, '#ffd54f', { bold: true });
-    FX.text(ctx, 'The canyon has teeth', 240, 262, 11, '#b0bec5');
-    FX.text(ctx, 'WASD move · mouse aim · SPACE/click fire · K knife', 240, 310, 11, '#eceff1');
-    FX.text(ctx, 'Q weapon: pistol/shotgun/rifle/sniper/freezer', 240, 330, 11, '#eceff1');
-    FX.text(ctx, 'FREEZER shots slow the beasts', 240, 350, 11, '#80d8ff');
-    FX.text(ctx, '5 waves — last one is the KING REX', 240, 370, 11, '#eceff1');
-    FX.text(ctx, 'PRESS ENTER', 240, 448, 14, '#ffd54f', { bold: true });
+    RENDER.title();
   }
   function overlay(t, sub, color) {
-    const ctx = cv.getContext('2d');
-    FX.panel(ctx, 60, 236, 360, 168, { radius: 16, fill: 'rgba(8,14,8,0.92)', border: color });
-    FX.text(ctx, t, 240, 292, 24, color, { bold: true, stroke: true });
-    FX.text(ctx, sub, 240, 326, 14, '#eceff1');
-    FX.text(ctx, 'ENTER', 240, 356, 12, '#ffd54f', { bold: true });
+    RENDER.overlay(t, sub, color);
   }
   let last = performance.now();
   function frame(now) {
