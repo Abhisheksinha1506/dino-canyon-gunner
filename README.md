@@ -8,6 +8,9 @@ Jungle run-and-gun against five waves of dinosaurs and a giant rex boss.
 
 **Play it:** https://dino-canyon-gunner.vercel.app
 
+
+![dino-canyon-gunner Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Five-wave assault** — escalating waves culminating in the KING
